@@ -2,6 +2,7 @@ package com.example.lemacdatalab.data.repository
 
 import com.example.lemacdatalab.data.dao.RegistroDetalleDao
 import com.example.lemacdatalab.data.remote.ApiService
+import com.example.lemacdatalab.model.DatosAdiccion
 import com.example.lemacdatalab.model.DatosAnimo
 import com.example.lemacdatalab.model.DatosNeuro
 import com.example.lemacdatalab.model.RegistroHistorial
@@ -29,6 +30,7 @@ interface RegistroRepository {
     suspend fun guardarMood(idUsuario: Int, datos: DatosAnimo, notas: String?)
     suspend fun guardarDbt(idUsuario: Int, habilidad: String, intensidadEmocional: Int, notas: String?)
     suspend fun guardarNeuro(idUsuario: Int, datos: DatosNeuro, notas: String?)
+    suspend fun guardarAdiccion(idUsuario: Int, datos: DatosAdiccion, notas: String?)
 
     // Read
     fun observarHistorial(idUsuario: Int): Flow<List<RegistroHistorial>>
@@ -38,6 +40,7 @@ interface RegistroRepository {
     suspend fun actualizarMood(idRegistro: Int, datos: DatosAnimo, notas: String?)
     suspend fun actualizarDbt(idRegistro: Int, habilidad: String, intensidadEmocional: Int, notas: String?)
     suspend fun actualizarNeuro(idRegistro: Int, datos: DatosNeuro, notas: String?)
+    suspend fun actualizarAdiccion(idRegistro: Int, datos: DatosAdiccion, notas: String?)
 
     suspend fun eliminar(idUsuario: Int, idRegistro: Int)
 
@@ -69,6 +72,11 @@ class RoomRegistroRepository(
         if (apiService != null) sincronizarPendientes(idUsuario)
     }
 
+    override suspend fun guardarAdiccion(idUsuario: Int, datos: DatosAdiccion, notas: String?) {
+        dao.guardarAdiccion(nuevoRegistro(idUsuario, "adicciones", notas), datos)
+        if (apiService != null) sincronizarPendientes(idUsuario)
+    }
+
     override fun observarHistorial(idUsuario: Int): Flow<List<RegistroHistorial>> =
         dao.observarHistorial(idUsuario)
 
@@ -91,6 +99,13 @@ class RoomRegistroRepository(
 
     override suspend fun actualizarNeuro(idRegistro: Int, datos: DatosNeuro, notas: String?) {
         dao.actualizarNeuro(idRegistro, datos, notas)
+        if (apiService != null) {
+            dao.obtenerMaestro(idRegistro)?.let { sincronizarPendientes(it.idUsuario) }
+        }
+    }
+
+    override suspend fun actualizarAdiccion(idRegistro: Int, datos: DatosAdiccion, notas: String?) {
+        dao.actualizarAdiccion(idRegistro, datos, notas)
         if (apiService != null) {
             dao.obtenerMaestro(idRegistro)?.let { sincronizarPendientes(it.idUsuario) }
         }
