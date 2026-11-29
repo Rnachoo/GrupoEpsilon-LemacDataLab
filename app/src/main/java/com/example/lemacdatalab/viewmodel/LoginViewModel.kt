@@ -18,6 +18,8 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
+import retrofit2.HttpException
+import java.io.IOException
 
 class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
@@ -107,7 +109,9 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
                 consentimiento.version,
                 consentimiento.fechaAceptacionUtc ?: System.currentTimeMillis()
             )
-        } catch (_: Exception) {
+        } catch (_: IOException) {
+            SesionUsuario.registrarConsentimiento(getApplication())
+        } catch (_: HttpException) {
             SesionUsuario.registrarConsentimiento(getApplication())
         }
     }
@@ -115,7 +119,9 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     private suspend fun precargarCatalogos() {
         try {
             catalogosRepository.obtener()
-        } catch (_: Exception) {
+        } catch (_: IOException) {
+            // sin catalogos remotos
+        } catch (_: HttpException) {
             // sin catalogos remotos
         }
     }

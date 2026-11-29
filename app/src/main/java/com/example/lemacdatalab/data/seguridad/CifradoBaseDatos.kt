@@ -8,7 +8,7 @@ object CifradoBaseDatos {
 
     private var libreriaCargada = false
 
-    fun cargarLibreria() {
+    private fun cargarLibreria() {
         if (!libreriaCargada) {
             System.loadLibrary("sqlcipher")
             libreriaCargada = true
