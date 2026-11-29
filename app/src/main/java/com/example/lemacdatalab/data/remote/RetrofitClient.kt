@@ -1,6 +1,8 @@
 package com.example.lemacdatalab.data.remote
 
 import android.content.Context
+import com.example.lemacdatalab.data.SesionUsuario
+import okhttp3.Interceptor
 import okhttp3.OkHttpClient
 import retrofit2.Retrofit
 import retrofit2.converter.gson.GsonConverterFactory
@@ -15,9 +17,12 @@ object RetrofitClient {
     private var apiCompartida: ApiService? = null
 
     fun crearApiService(
-        interceptor: BackendSimuladoInterceptor = BackendSimuladoInterceptor()
+        interceptor: BackendSimuladoInterceptor = BackendSimuladoInterceptor(),
+        previos: List<Interceptor> = emptyList()
     ): ApiService {
-        val okHttp = OkHttpClient.Builder()
+        val builder = OkHttpClient.Builder()
+        previos.forEach { builder.addInterceptor(it) }
+        val okHttp = builder
             .addInterceptor(interceptor)
             .build()
 
@@ -38,7 +43,13 @@ object RetrofitClient {
 
     fun obtenerApiService(context: Context): ApiService =
         apiCompartida ?: synchronized(this) {
-            apiCompartida ?: crearApiService(obtenerInterceptor(context)).also {
+            apiCompartida ?: crearApiService(
+                interceptor = obtenerInterceptor(context),
+                previos = listOf(
+                    ConexionInterceptor(context.applicationContext),
+                    TokenInterceptor { SesionUsuario.token }
+                )
+            ).also {
                 apiCompartida = it
             }
         }

@@ -24,15 +24,20 @@ object SesionUsuario {
     val identificadorSintetico: String
         get() = usuarioActual?.identificadorSintetico ?: "SIN-ID"
 
+    var token: String? = null
+        private set
+
     private var ultimaActividad = 0L
 
-    fun iniciar(usuario: Usuario) {
+    fun iniciar(usuario: Usuario, token: String? = null) {
         usuarioActual = usuario
+        this.token = token
         ultimaActividad = SystemClock.elapsedRealtime()
     }
 
     fun cerrar() {
         usuarioActual = null
+        token = null
     }
 
     // cada toque reinicia el reloj, salvo que la sesión ya haya expirado
@@ -53,11 +58,15 @@ object SesionUsuario {
     }
 
     // guarda la versión del deslinde aceptada y la fecha, por usuario
-    fun registrarConsentimiento(context: Context) {
+    fun registrarConsentimiento(
+        context: Context,
+        version: String = VERSION_DESLINDE,
+        fechaUtc: Long = System.currentTimeMillis()
+    ) {
         val id = identificadorSintetico
         preferencias(context).edit {
-            putString("consentimiento_version_$id", VERSION_DESLINDE)
-            putLong("consentimiento_fecha_$id", System.currentTimeMillis())
+            putString("consentimiento_version_$id", version)
+            putLong("consentimiento_fecha_$id", fechaUtc)
         }
     }
 
@@ -83,5 +92,5 @@ object SesionUsuario {
     private const val ONBOARDING_VISTO = "onboarding_visto"
     private const val TIEMPO_INACTIVIDAD_MS = 5 * 60 * 1000L
 
-    private const val VERSION_DESLINDE = "1.0"
+    const val VERSION_DESLINDE = "1.0"
 }
