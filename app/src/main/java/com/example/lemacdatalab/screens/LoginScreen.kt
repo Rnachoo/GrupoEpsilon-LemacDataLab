@@ -20,13 +20,13 @@ import androidx.compose.material.icons.filled.ChevronRight
 import androidx.compose.material.icons.outlined.Shield
 import androidx.compose.material3.AssistChip
 import androidx.compose.material3.Button
+import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -37,8 +37,10 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lemacdatalab.components.DeslindeCard
+import com.example.lemacdatalab.components.ErrorConexionCard
 import com.example.lemacdatalab.components.IdSinteticoCard
 import com.example.lemacdatalab.model.RolUsuario
 import com.example.lemacdatalab.ui.theme.FondoClaro
@@ -55,7 +57,7 @@ fun LoginScreen(
     onIngresoExitoso: (RolUsuario) -> Unit,
     viewModel: LoginViewModel = viewModel()
 ) {
-    val state by viewModel.uiState.collectAsState()
+    val state by viewModel.uiState.collectAsStateWithLifecycle()
 
     // al autenticar guarda el rol, limpia el formulario y avanza segun el rol
     LaunchedEffect(state.ingresado) {
@@ -135,12 +137,31 @@ fun LoginScreen(
                     .fillMaxWidth()
                     .height(52.dp)
             ) {
-                Text("Ingresar al Portal", fontWeight = FontWeight.Bold)
-                Spacer(Modifier.width(4.dp))
-                Icon(
-                    imageVector = Icons.Filled.ChevronRight,
-                    contentDescription = null,
-                    modifier = Modifier.size(18.dp)
+                if (state.cargando) {
+                    CircularProgressIndicator(
+                        color = SuperficieBlanca,
+                        strokeWidth = 2.dp,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(Modifier.width(10.dp))
+                    Text("Conectando...", fontWeight = FontWeight.Bold)
+                } else {
+                    Text("Ingresar al Portal", fontWeight = FontWeight.Bold)
+                    Spacer(Modifier.width(4.dp))
+                    Icon(
+                        imageVector = Icons.Filled.ChevronRight,
+                        contentDescription = null,
+                        modifier = Modifier.size(18.dp)
+                    )
+                }
+            }
+
+            state.errorConexion?.let { mensaje ->
+                ErrorConexionCard(
+                    mensaje = mensaje,
+                    onReintentar = viewModel::ingresar,
+                    textoSecundario = if (state.puedeEntrarSinConexion) "Entrar sin conexión" else null,
+                    onSecundario = viewModel::entrarSinConexion
                 )
             }
 

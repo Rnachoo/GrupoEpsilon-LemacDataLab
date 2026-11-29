@@ -5,8 +5,14 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.lemacdatalab.data.AppDatabase
 import com.example.lemacdatalab.data.SesionUsuario
+import com.example.lemacdatalab.data.remote.RetrofitClient
+import com.example.lemacdatalab.data.repository.AuthRepository
+import com.example.lemacdatalab.data.repository.CatalogosRepository
+import com.example.lemacdatalab.data.repository.ConsentimientoRepository
+import com.example.lemacdatalab.data.repository.ResultadoLogin
 import com.example.lemacdatalab.data.repository.UsuarioRepository
 import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.model.Usuario
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
@@ -18,9 +24,15 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
     private val _uiState = MutableStateFlow(LoginUiState())
     val uiState: StateFlow<LoginUiState> = _uiState.asStateFlow()
 
-    private val repository = UsuarioRepository(
-        AppDatabase.getDatabase(application).usuarioDao()
-    )
+    private val db = AppDatabase.getDatabase(application)
+    private val api = RetrofitClient.obtenerApiService(application)
+
+    private val repository = UsuarioRepository(db.usuarioDao())
+    private val authRepository = AuthRepository(api, db.usuarioDao())
+    private val consentimientoRepository = ConsentimientoRepository(api)
+    private val catalogosRepository = CatalogosRepository(api, db.catalogoDao())
+
+    private var usuarioSinConexion: Usuario? = null
 
     // Asegura que las cuentas sintéticas existan antes de cualquier ingreso
     private val siembra = viewModelScope.launch {
@@ -39,7 +51,7 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
 
     fun ingresar() {
         val s = _uiState.value
-        if (!s.deslindeAceptado) return
+        if (!s.deslindeAceptado || s.cargando) return
 
         val id = s.idSintetico.trim()
         val error = when {
@@ -52,19 +64,65 @@ class LoginViewModel(application: Application) : AndroidViewModel(application) {
             return
         }
 
+        _uiState.update { it.copy(cargando = true, errorConexion = null, puedeEntrarSinConexion = false) }
         viewModelScope.launch {
             siembra.join()
-            // El ID debe existir exactamente; el rol se deduce de su prefijo
-            val usuario = repository.buscarPorIdentificador(id)
-            if (usuario == null) {
-                _uiState.update { it.copy(idError = "ID no registrado en el sistema") }
-                return@launch
+            when (val resultado = authRepository.login(id)) {
+                is ResultadoLogin.Exito -> {
+                    SesionUsuario.iniciar(resultado.usuario, resultado.token)
+                    aceptarConsentimiento(resultado.usuario.identificadorSintetico)
+                    precargarCatalogos()
+                    completarIngreso(resultado.usuario)
+                }
+                is ResultadoLogin.NoRegistrado ->
+                    _uiState.update { it.copy(cargando = false, idError = resultado.mensaje) }
+                is ResultadoLogin.SinConexion -> {
+                    usuarioSinConexion = resultado.usuarioLocal
+                    _uiState.update {
+                        it.copy(
+                            cargando = false,
+                            errorConexion = resultado.mensaje,
+                            puedeEntrarSinConexion = resultado.usuarioLocal != null
+                        )
+                    }
+                }
             }
-            SesionUsuario.iniciar(usuario)
-            SesionUsuario.registrarConsentimiento(getApplication())
-            val rol = RolUsuario.detectarRol(usuario.identificadorSintetico)
-            _uiState.update { it.copy(ingresado = true, rol = rol) }
         }
+    }
+
+    // ingreso con cuenta local
+    fun entrarSinConexion() {
+        val usuario = usuarioSinConexion ?: return
+        SesionUsuario.iniciar(usuario)
+        SesionUsuario.registrarConsentimiento(getApplication())
+        completarIngreso(usuario)
+    }
+
+    // acepta deslinde en la api
+    private suspend fun aceptarConsentimiento(identificador: String) {
+        try {
+            val consentimiento = consentimientoRepository.aceptar(identificador)
+            SesionUsuario.registrarConsentimiento(
+                getApplication(),
+                consentimiento.version,
+                consentimiento.fechaAceptacionUtc ?: System.currentTimeMillis()
+            )
+        } catch (_: Exception) {
+            SesionUsuario.registrarConsentimiento(getApplication())
+        }
+    }
+
+    private suspend fun precargarCatalogos() {
+        try {
+            catalogosRepository.obtener()
+        } catch (_: Exception) {
+            // sin catalogos remotos
+        }
+    }
+
+    private fun completarIngreso(usuario: Usuario) {
+        val rol = RolUsuario.detectarRol(usuario.identificadorSintetico)
+        _uiState.update { it.copy(cargando = false, ingresado = true, rol = rol) }
     }
 
     fun onIngresoConsumido() {
