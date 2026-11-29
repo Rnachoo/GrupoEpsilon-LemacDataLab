@@ -262,6 +262,22 @@ private class FakeRegistroDetalleDao : RegistroDetalleDao() {
         )
     }
 
+    override suspend fun actualizarDetalleAdiccion(
+        idRegistro: Int,
+        craving: Int,
+        desencadenante: String,
+        accionProtectora: String,
+        estadoObjetivo: String
+    ) {
+        adicciones[idRegistro] = AdiccionDetalle(
+            idRegistro = idRegistro,
+            craving = craving,
+            desencadenante = desencadenante,
+            accionProtectora = accionProtectora,
+            estadoObjetivo = estadoObjetivo
+        )
+    }
+
     override suspend fun marcarEliminado(idUsuario: Int, idRegistro: Int, ahoraUtc: Long) {
         maestros.value = maestros.value.map {
             if (it.idRegistro == idRegistro && it.idUsuario == idUsuario) {

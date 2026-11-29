@@ -2,7 +2,6 @@ package com.example.lemacdatalab.navigation
 
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
-import androidx.compose.material.icons.filled.LocalFireDepartment
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.Lifecycle
 import com.example.lemacdatalab.screens.MisDatosScreen
@@ -13,6 +12,7 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.lemacdatalab.data.SesionUsuario
 import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.screens.AdiccionScreen
 import com.example.lemacdatalab.screens.AdminScreen
 import com.example.lemacdatalab.screens.DbtScreen
 import com.example.lemacdatalab.screens.EditorScreen
@@ -90,7 +90,7 @@ fun NavGraph(navController: NavHostController) {
                         "animo" -> navController.navigate("animo?idRegistro=${registro.idRegistro}")
                         "dbt" -> navController.navigate("dbt?idRegistro=${registro.idRegistro}")
                         "neurodesarrollo" -> navController.navigate("neurodesarrollo?idRegistro=${registro.idRegistro}")
-                        "adicciones" -> navController.navigate("adicciones")
+                        "adicciones" -> navController.navigate("adicciones?idRegistro=${registro.idRegistro}")
                     }
                 },
                 alCerrarSesion = {
@@ -152,7 +152,7 @@ fun NavGraph(navController: NavHostController) {
                         "animo" -> navController.navigate("animo?idRegistro=${registro.idRegistro}")
                         "dbt" -> navController.navigate("dbt?idRegistro=${registro.idRegistro}")
                         "neurodesarrollo" -> navController.navigate("neurodesarrollo?idRegistro=${registro.idRegistro}")
-                        "adicciones" -> navController.navigate("adicciones")
+                        "adicciones" -> navController.navigate("adicciones?idRegistro=${registro.idRegistro}")
                     }
                 }
             )
@@ -176,13 +176,17 @@ fun NavGraph(navController: NavHostController) {
             )
         }
 
-        // Módulo pendiente: Pantalla reutilizable «Próximamente» con botón volver
-        composable("adicciones") {
-            ProximamenteScreen(
-                titulo = "Adicciones",
-                subtitulo = "Impulsos y metas",
-                icono = Icons.Default.LocalFireDepartment,
-                onBack = { navController.volverSeguro() }
+        composable(
+            route = "adicciones?idRegistro={idRegistro}",
+            arguments = listOf(navArgument("idRegistro") {
+                type = NavType.IntType
+                defaultValue = -1
+            })
+        ) { entrada ->
+            val id = entrada.arguments?.getInt("idRegistro") ?: -1
+            AdiccionScreen(
+                onBack = { navController.volverSeguro() },
+                idRegistro = id.takeIf { it != -1 }
             )
         }
 

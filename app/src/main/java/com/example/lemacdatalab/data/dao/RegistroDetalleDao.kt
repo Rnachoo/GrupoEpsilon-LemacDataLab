@@ -9,6 +9,7 @@ import com.example.lemacdatalab.data.remote.RegistroDto
 import com.example.lemacdatalab.data.remote.ResultadoConflicto
 import com.example.lemacdatalab.data.remote.resolverConflicto
 import com.example.lemacdatalab.model.AdiccionDetalle
+import com.example.lemacdatalab.model.DatosAdiccion
 import com.example.lemacdatalab.model.DatosAnimo
 import com.example.lemacdatalab.model.DatosNeuro
 import com.example.lemacdatalab.model.DbtDetalle
@@ -113,6 +114,20 @@ abstract class RegistroDetalleDao {
                 intensidad = datos.intensidad,
                 estrategia = datos.estrategia,
                 resultadoPercibido = datos.resultadoPercibido
+            )
+        )
+    }
+
+    @Transaction
+    open suspend fun guardarAdiccion(registro: RegistroMaestro, datos: DatosAdiccion) {
+        val id = guardarMaestroDelDia(registro)
+        insertarAdiccion(
+            AdiccionDetalle(
+                idRegistro = id,
+                craving = datos.craving,
+                desencadenante = datos.desencadenante,
+                accionProtectora = datos.accionProtectora,
+                estadoObjetivo = datos.estadoObjetivo
             )
         )
     }
@@ -278,6 +293,19 @@ abstract class RegistroDetalleDao {
         resultadoPercibido: String
     )
 
+    @Query(
+        "UPDATE adiccion_detalle SET craving = :craving, desencadenante = :desencadenante, " +
+                "accionProtectora = :accionProtectora, estadoObjetivo = :estadoObjetivo " +
+                "WHERE idRegistro = :idRegistro"
+    )
+    abstract suspend fun actualizarDetalleAdiccion(
+        idRegistro: Int,
+        craving: Int,
+        desencadenante: String,
+        accionProtectora: String,
+        estadoObjetivo: String
+    )
+
     @Transaction
     open suspend fun actualizarMood(idRegistro: Int, datos: DatosAnimo, notas: String?) {
         val ahora = System.currentTimeMillis()
@@ -314,6 +342,20 @@ abstract class RegistroDetalleDao {
             intensidad = datos.intensidad,
             estrategia = datos.estrategia,
             resultadoPercibido = datos.resultadoPercibido
+        )
+    }
+
+    @Transaction
+    open suspend fun actualizarAdiccion(idRegistro: Int, datos: DatosAdiccion, notas: String?) {
+        val ahora = System.currentTimeMillis()
+        guardarVersionAnterior(idRegistro, ahora)
+        actualizarMaestro(idRegistro, "editado", notas, ahora)
+        actualizarDetalleAdiccion(
+            idRegistro = idRegistro,
+            craving = datos.craving,
+            desencadenante = datos.desencadenante,
+            accionProtectora = datos.accionProtectora,
+            estadoObjetivo = datos.estadoObjetivo
         )
     }
 
