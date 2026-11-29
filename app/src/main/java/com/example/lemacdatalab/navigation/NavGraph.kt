@@ -1,7 +1,5 @@
 package com.example.lemacdatalab.navigation
 
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.Lifecycle
 import com.example.lemacdatalab.screens.MisDatosScreen
@@ -21,7 +19,7 @@ import com.example.lemacdatalab.screens.LoginScreen
 import com.example.lemacdatalab.screens.MenuScreen
 import com.example.lemacdatalab.screens.MoodScreen
 import com.example.lemacdatalab.screens.NeuroScreen
-import com.example.lemacdatalab.screens.ProximamenteScreen
+import com.example.lemacdatalab.screens.RegistroHoyScreen
 import com.example.lemacdatalab.screens.SplashScreen
 
 private fun NavHostController.volverSeguro() {
@@ -190,12 +188,9 @@ fun NavGraph(navController: NavHostController) {
             )
         }
 
-        // Flujo unificado pendiente de integración (Paquete E)
+        // Flujo unificado: los 4 ámbitos en una sola pantalla (Paquete E)
         composable("registro_hoy") {
-            ProximamenteScreen(
-                titulo = "Registro de hoy",
-                subtitulo = "Los 4 ámbitos en un solo flujo",
-                icono = Icons.Default.DateRange,
+            RegistroHoyScreen(
                 onBack = { navController.volverSeguro() }
             )
         }
