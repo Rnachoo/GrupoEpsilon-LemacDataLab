@@ -5,6 +5,11 @@ import com.example.lemacdatalab.data.remote.ApiService
 import com.example.lemacdatalab.model.DatosAdiccion
 import com.example.lemacdatalab.model.DatosAnimo
 import com.example.lemacdatalab.model.DatosNeuro
+import com.example.lemacdatalab.model.EntradaAdiccion
+import com.example.lemacdatalab.model.EntradaAnimo
+import com.example.lemacdatalab.model.EntradaDbt
+import com.example.lemacdatalab.model.EntradaHoy
+import com.example.lemacdatalab.model.EntradaNeuro
 import com.example.lemacdatalab.model.RegistroHistorial
 import com.example.lemacdatalab.model.RegistroMaestro
 import kotlinx.coroutines.flow.Flow
@@ -31,6 +36,9 @@ interface RegistroRepository {
     suspend fun guardarDbt(idUsuario: Int, habilidad: String, intensidadEmocional: Int, notas: String?)
     suspend fun guardarNeuro(idUsuario: Int, datos: DatosNeuro, notas: String?)
     suspend fun guardarAdiccion(idUsuario: Int, datos: DatosAdiccion, notas: String?)
+
+    // Registro de hoy: varios ámbitos en una sola transacción
+    suspend fun guardarRegistroHoy(idUsuario: Int, entradas: List<EntradaHoy>)
 
     // Read
     fun observarHistorial(idUsuario: Int): Flow<List<RegistroHistorial>>
@@ -74,6 +82,22 @@ class RoomRegistroRepository(
 
     override suspend fun guardarAdiccion(idUsuario: Int, datos: DatosAdiccion, notas: String?) {
         dao.guardarAdiccion(nuevoRegistro(idUsuario, "adicciones", notas), datos)
+        if (apiService != null) sincronizarPendientes(idUsuario)
+    }
+
+    override suspend fun guardarRegistroHoy(idUsuario: Int, entradas: List<EntradaHoy>) {
+        // Una sola hora para todos los ámbitos: así comparten el mismo día
+        val ahora = Date()
+        val registros = entradas.map { entrada ->
+            val tipoArea = when (entrada) {
+                is EntradaAnimo -> "animo"
+                is EntradaDbt -> "dbt"
+                is EntradaNeuro -> "neurodesarrollo"
+                is EntradaAdiccion -> "adicciones"
+            }
+            nuevoRegistro(idUsuario, tipoArea, entrada.notas, ahora) to entrada
+        }
+        dao.guardarRegistroHoy(registros)
         if (apiService != null) sincronizarPendientes(idUsuario)
     }
 
@@ -203,8 +227,12 @@ class RoomRegistroRepository(
         }
     }
 
-    private fun nuevoRegistro(idUsuario: Int, tipoArea: String, notas: String?): RegistroMaestro {
-        val ahora = Date()
+    private fun nuevoRegistro(
+        idUsuario: Int,
+        tipoArea: String,
+        notas: String?,
+        ahora: Date = Date()
+    ): RegistroMaestro {
         return RegistroMaestro(
             idRegistro = 0,
             idUsuario = idUsuario,
