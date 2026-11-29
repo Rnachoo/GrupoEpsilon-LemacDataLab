@@ -4,6 +4,7 @@
 
     <!-- permiso de red para cliente Retrofit / API REST -->
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <!-- permiso de vibracion-->
     <uses-permission android:name="android.permission.VIBRATE" />
     <!-- permiso de notificaciones (Android 13+ lo pide en tiempo de ejecución) -->
