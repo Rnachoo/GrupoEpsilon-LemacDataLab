@@ -1,5 +1,10 @@
 package com.example.lemacdatalab.screens
 
+import android.Manifest
+import android.content.pm.PackageManager
+import android.os.Build
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
@@ -45,9 +50,12 @@ import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lemacdatalab.components.ErrorConexionCard
+import com.example.lemacdatalab.components.RecordatorioCard
+import com.example.lemacdatalab.components.SelectorHoraDialog
 import com.example.lemacdatalab.native.compartirRegistrosCsv
 import com.example.lemacdatalab.ui.theme.LemacBorderSoft
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
@@ -67,9 +75,44 @@ fun MisDatosScreen(
     onBack: () -> Unit,
     viewModel: MisDatosViewModel = viewModel()
 ) {
+    val context = LocalContext.current
     val total by viewModel.totalRegistros.collectAsStateWithLifecycle()
     val perfil by viewModel.perfil.collectAsStateWithLifecycle()
-    val context = LocalContext.current
+    val recordatorio by viewModel.recordatorio.collectAsStateWithLifecycle()
+    var eligiendoHora by remember { mutableStateOf(false) }
+    var permisoDenegado by remember { mutableStateOf(false) }
+
+    // pide permiso antes de activar
+    val permisoNotificaciones = rememberLauncherForActivityResult(
+        ActivityResultContracts.RequestPermission()
+    ) { concedido ->
+        permisoDenegado = !concedido
+        if (concedido) viewModel.cambiarRecordatorio(recordatorio.copy(activo = true))
+    }
+
+    val alCambiarActivo: (Boolean) -> Unit = { activar ->
+        if (activar && Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU &&
+            ContextCompat.checkSelfPermission(context, Manifest.permission.POST_NOTIFICATIONS) !=
+            PackageManager.PERMISSION_GRANTED
+        ) {
+            permisoNotificaciones.launch(Manifest.permission.POST_NOTIFICATIONS)
+        } else {
+            permisoDenegado = false
+            viewModel.cambiarRecordatorio(recordatorio.copy(activo = activar))
+        }
+    }
+
+    if (eligiendoHora) {
+        SelectorHoraDialog(
+            hora = recordatorio.hora,
+            minuto = recordatorio.minuto,
+            onConfirmar = { h, m ->
+                viewModel.cambiarRecordatorio(recordatorio.copy(hora = h, minuto = m))
+                eligiendoHora = false
+            },
+            onCerrar = { eligiendoHora = false }
+        )
+    }
     var confirmando by remember { mutableStateOf(false) }
     var confirmandoExportacion by remember { mutableStateOf(false) }
 
@@ -148,6 +191,13 @@ fun MisDatosScreen(
                     }
                 }
             }
+
+            RecordatorioCard(
+                config = recordatorio,
+                permisoDenegado = permisoDenegado,
+                onActivoChange = alCambiarActivo,
+                onCambiarHora = { eligiendoHora = true }
+            )
 
             AccionDatosCard(
                 titulo = "Exportar mis datos",

@@ -11,7 +11,9 @@ import com.example.lemacdatalab.data.repository.ConsentimientoRepository
 import com.example.lemacdatalab.data.repository.RegistroRepository
 import com.example.lemacdatalab.data.repository.RoomRegistroRepository
 import com.example.lemacdatalab.data.repository.UsuarioRepository
+import com.example.lemacdatalab.model.ConfigRecordatorio
 import com.example.lemacdatalab.model.registrosACsv
+import com.example.lemacdatalab.native.RecordatorioDiario
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
@@ -50,8 +52,16 @@ class MisDatosViewModel(application: Application) : AndroidViewModel(application
     private val _perfil = MutableStateFlow<EstadoUi<PerfilUi>>(EstadoUi.Cargando)
     val perfil: StateFlow<EstadoUi<PerfilUi>> = _perfil.asStateFlow()
 
+    private val _recordatorio = MutableStateFlow(RecordatorioDiario.leer(application))
+    val recordatorio: StateFlow<ConfigRecordatorio> = _recordatorio.asStateFlow()
+
     init {
         cargarPerfil()
+    }
+
+    fun cambiarRecordatorio(config: ConfigRecordatorio) {
+        RecordatorioDiario.guardar(getApplication(), config)
+        _recordatorio.value = RecordatorioDiario.leer(getApplication())
     }
 
     // perfil y consentimiento remotos
