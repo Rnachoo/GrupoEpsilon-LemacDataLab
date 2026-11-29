@@ -13,6 +13,11 @@ import com.example.lemacdatalab.model.DatosAdiccion
 import com.example.lemacdatalab.model.DatosAnimo
 import com.example.lemacdatalab.model.DatosNeuro
 import com.example.lemacdatalab.model.DbtDetalle
+import com.example.lemacdatalab.model.EntradaAdiccion
+import com.example.lemacdatalab.model.EntradaAnimo
+import com.example.lemacdatalab.model.EntradaDbt
+import com.example.lemacdatalab.model.EntradaHoy
+import com.example.lemacdatalab.model.EntradaNeuro
 import com.example.lemacdatalab.model.MoodDetalle
 import com.example.lemacdatalab.model.NeuroDetalle
 import com.example.lemacdatalab.model.RegistroHistorial
@@ -130,6 +135,20 @@ abstract class RegistroDetalleDao {
                 estadoObjetivo = datos.estadoObjetivo
             )
         )
+    }
+
+    // Registro de hoy: guarda todos los ámbitos completados en una sola transacción.
+    // Si uno falla, no se guarda ninguno.
+    @Transaction
+    open suspend fun guardarRegistroHoy(entradas: List<Pair<RegistroMaestro, EntradaHoy>>) {
+        for ((registro, entrada) in entradas) {
+            when (entrada) {
+                is EntradaAnimo -> guardarMood(registro, entrada.datos)
+                is EntradaDbt -> guardarDbt(registro, entrada.habilidad, entrada.intensidadEmocional)
+                is EntradaNeuro -> guardarNeuro(registro, entrada.datos)
+                is EntradaAdiccion -> guardarAdiccion(registro, entrada.datos)
+            }
+        }
     }
 
     private suspend fun guardarMaestroDelDia(registro: RegistroMaestro): Int {
