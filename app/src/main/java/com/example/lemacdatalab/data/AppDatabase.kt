@@ -10,6 +10,8 @@ import com.example.lemacdatalab.data.dao.ContenidoDao
 import com.example.lemacdatalab.data.dao.RegistroDetalleDao
 import com.example.lemacdatalab.data.dao.RegistroMaestroDao
 import com.example.lemacdatalab.data.dao.UsuarioDao
+import com.example.lemacdatalab.data.seguridad.AlmacenSeguro
+import com.example.lemacdatalab.data.seguridad.CifradoBaseDatos
 import com.example.lemacdatalab.model.AdiccionDetalle
 import com.example.lemacdatalab.model.CatalogoCache
 import com.example.lemacdatalab.model.ContenidoEducativo
@@ -19,6 +21,7 @@ import com.example.lemacdatalab.model.NeuroDetalle
 import com.example.lemacdatalab.model.RegistroMaestro
 import com.example.lemacdatalab.model.RegistroVersion
 import com.example.lemacdatalab.model.Usuario
+import net.zetetic.database.sqlcipher.SupportOpenHelperFactory
 
 
 @Database(
@@ -47,16 +50,21 @@ abstract class AppDatabase : RoomDatabase() {
     abstract fun adminDao(): AdminDao
 
     companion object {
+        private const val NOMBRE = "lemac_database"
+
         @Volatile
         private var instancia: AppDatabase? = null
 
         fun getDatabase(context: Context): AppDatabase =
             instancia ?: synchronized(this) {
+                val clave = AlmacenSeguro.claveBaseDatos(context)
+                CifradoBaseDatos.prepararArchivo(context, NOMBRE, clave)
                 instancia ?: Room.databaseBuilder(
                     context.applicationContext,
                     AppDatabase::class.java,
-                    "lemac_database"
+                    NOMBRE
                 )
+                    .openHelperFactory(SupportOpenHelperFactory(clave.toByteArray(Charsets.UTF_8)))
                     .addMigrations(MIGRATION_3_4, MIGRATION_4_5)
                     .fallbackToDestructiveMigrationFrom(true, 1, 2)
                     .build().also { instancia = it }

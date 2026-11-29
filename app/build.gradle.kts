@@ -51,6 +51,8 @@ dependencies {
     implementation("androidx.lifecycle:lifecycle-viewmodel-compose:2.11.0")
     implementation("androidx.navigation:navigation-compose:2.8.4")
     implementation("androidx.room:room-runtime:2.8.5")
+    implementation("net.zetetic:sqlcipher-android:4.6.1@aar")
+    implementation("androidx.lifecycle:lifecycle-process:2.11.0")
     ksp("androidx.room:room-compiler:2.8.5")
     implementation(platform("com.squareup.retrofit2:retrofit-bom:3.0.0"))
     implementation("com.squareup.retrofit2:retrofit")
