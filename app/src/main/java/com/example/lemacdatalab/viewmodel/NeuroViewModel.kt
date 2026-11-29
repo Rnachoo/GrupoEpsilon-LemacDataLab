@@ -15,14 +15,11 @@ import com.example.lemacdatalab.model.EstrategiaNeuro
 import com.example.lemacdatalab.model.MAX_OTRO
 import com.example.lemacdatalab.model.ResultadoNeuro
 import com.example.lemacdatalab.model.TipoEntradaNeuro
-import com.example.lemacdatalab.model.calcularRacha
 import com.example.lemacdatalab.model.esOtroValido
 import com.example.lemacdatalab.model.sonNotasValidas
-import com.example.lemacdatalab.native.NotificacionHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -141,8 +138,6 @@ class NeuroViewModel(application: Application) : AndroidViewModel(application) {
                         datos = datos,
                         notas = s.notas.ifBlank { null }
                     )
-                    val racha = calcularRacha(repository.observarHistorial(idUsuario).first())
-                    NotificacionHelper.mostrarAlertaRegistroGuardado(getApplication(), "Neurodesarrollo", racha)
                 }
                 _uiState.update { it.copy(guardado = true) }
             } finally {
