@@ -26,7 +26,7 @@ class ClienteApiRepositoryTest {
 
     private val usuarioLocal = Usuario(1, "AX-7B99", "2026-10-12")
 
-    // ---------- Login ----------
+    // ---------- login ----------
 
     @Test
     fun loginExitoso_guardaUsuarioEnCacheYDevuelveToken() = runTest {
@@ -66,7 +66,7 @@ class ClienteApiRepositoryTest {
         assertEquals(usuarioLocal, (resultado as ResultadoLogin.SinConexion).usuarioLocal)
     }
 
-    // ---------- Catálogos ----------
+    // ---------- catalogos ----------
 
     @Test
     fun catalogosConRed_seGuardanEnCache() = runTest {
@@ -114,12 +114,6 @@ private class FakeUsuarioDao : UsuarioDao {
 
     override suspend fun guardar(usuario: Usuario) {
         usuarios[usuario.idUsuario] = usuario
-    }
-
-    override suspend fun completarObjetivo(idUsuario: Int, objetivo: String) {
-        usuarios[idUsuario]?.takeIf { it.objetivoPrueba == null }?.let {
-            usuarios[idUsuario] = it.copy(objetivoPrueba = objetivo)
-        }
     }
 
     override suspend fun buscarPorIdentificador(identificador: String): Usuario? =
