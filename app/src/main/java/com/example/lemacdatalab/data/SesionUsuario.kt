@@ -3,8 +3,10 @@ package com.example.lemacdatalab.data
 import android.content.Context
 import android.os.SystemClock
 import androidx.core.content.edit
+import com.example.lemacdatalab.data.seguridad.AlmacenSeguro
 import com.example.lemacdatalab.model.RolUsuario
 import com.example.lemacdatalab.model.Usuario
+import com.example.lemacdatalab.model.superaSegundoPlano
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
@@ -24,20 +26,37 @@ object SesionUsuario {
     val identificadorSintetico: String
         get() = usuarioActual?.identificadorSintetico ?: "SIN-ID"
 
-    var token: String? = null
-        private set
+    // token cifrado en keystore
+    val token: String?
+        get() = if (usuarioActual != null) AlmacenSeguro.obtenerToken() else null
 
     private var ultimaActividad = 0L
+    private var enSegundoPlanDesde = 0L
+    private var expiradaEnSegundoPlano = false
 
     fun iniciar(usuario: Usuario, token: String? = null) {
         usuarioActual = usuario
-        this.token = token
+        if (token != null) AlmacenSeguro.guardarToken(token) else AlmacenSeguro.borrarToken()
         ultimaActividad = SystemClock.elapsedRealtime()
+        enSegundoPlanDesde = 0L
+        expiradaEnSegundoPlano = false
     }
 
     fun cerrar() {
         usuarioActual = null
-        token = null
+        AlmacenSeguro.borrarToken()
+        enSegundoPlanDesde = 0L
+        expiradaEnSegundoPlano = false
+    }
+
+    fun marcarSegundoPlano(ahora: Long) {
+        if (usuarioActual != null) enSegundoPlanDesde = ahora
+    }
+
+    // expira tras 5 min fuera
+    fun volverPrimerPlano(ahora: Long) {
+        if (superaSegundoPlano(enSegundoPlanDesde, ahora)) expiradaEnSegundoPlano = true
+        enSegundoPlanDesde = 0L
     }
 
     // cada toque reinicia el reloj, salvo que la sesión ya haya expirado
@@ -46,8 +65,8 @@ object SesionUsuario {
     }
 
     fun sesionExpirada(): Boolean =
-        usuarioActual != null &&
-                SystemClock.elapsedRealtime() - ultimaActividad > TIEMPO_INACTIVIDAD_MS
+        usuarioActual != null && (expiradaEnSegundoPlano ||
+                SystemClock.elapsedRealtime() - ultimaActividad > TIEMPO_INACTIVIDAD_MS)
 
     // la guía de bienvenida se recuerda en el dispositivo aunque se cierre la app
     fun onboardingVisto(context: Context): Boolean =
