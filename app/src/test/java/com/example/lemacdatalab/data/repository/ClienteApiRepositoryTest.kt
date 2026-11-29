@@ -116,6 +116,12 @@ private class FakeUsuarioDao : UsuarioDao {
         usuarios[usuario.idUsuario] = usuario
     }
 
+    override suspend fun completarObjetivo(idUsuario: Int, objetivo: String) {
+        usuarios[idUsuario]?.takeIf { it.objetivoPrueba == null }?.let {
+            usuarios[idUsuario] = it.copy(objetivoPrueba = objetivo)
+        }
+    }
+
     override suspend fun buscarPorIdentificador(identificador: String): Usuario? =
         usuarios.values.firstOrNull { it.identificadorSintetico == identificador }
 }
