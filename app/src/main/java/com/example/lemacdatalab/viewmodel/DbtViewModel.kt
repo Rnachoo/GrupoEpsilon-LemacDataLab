@@ -10,13 +10,10 @@ import com.example.lemacdatalab.data.SesionUsuario
 import com.example.lemacdatalab.data.repository.UsuarioRepository
 import com.example.lemacdatalab.model.HabilidadDbt
 import com.example.lemacdatalab.model.MAX_OTRO
-import com.example.lemacdatalab.model.calcularRacha
 import com.example.lemacdatalab.model.esIntensidadEmocionalCritica
-import com.example.lemacdatalab.native.NotificacionHelper
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
-import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 
@@ -126,8 +123,6 @@ class DbtViewModel(application: Application) : AndroidViewModel(application) {
                         intensidadEmocional = state.intensidadEmocional,
                         notas = state.notas.ifBlank { null }
                     )
-                    val racha = calcularRacha(repository.observarHistorial(idUsuario).first())
-                    NotificacionHelper.mostrarAlertaRegistroGuardado(getApplication(), "Diario DBT", racha)
                 }
                 _uiState.update {
                     it.copy(

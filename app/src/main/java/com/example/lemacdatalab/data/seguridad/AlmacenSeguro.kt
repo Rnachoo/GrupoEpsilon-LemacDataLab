@@ -24,7 +24,7 @@ object AlmacenSeguro {
         }
     }
 
-    // ---------- Token ----------
+    // ---------- token ----------
 
     fun guardarToken(token: String, ahoraUtc: Long = System.currentTimeMillis()) {
         preferencias?.edit {
@@ -56,7 +56,7 @@ object AlmacenSeguro {
         }
     }
 
-    // ---------- Clave de la base ----------
+    // ---------- clave de la base ----------
 
     // clave sqlcipher protegida
     fun claveBaseDatos(context: Context): String {
@@ -70,7 +70,7 @@ object AlmacenSeguro {
         return clave
     }
 
-    // ---------- Keystore ----------
+    // ---------- keystore ----------
 
     private fun cifrar(datos: ByteArray): String {
         val cipher = Cipher.getInstance(TRANSFORMACION)

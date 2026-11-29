@@ -16,7 +16,7 @@ class AdiccionUiStateTest {
         estadoObjetivo = EstadoObjetivo.CUMPLIDO
     )
 
-    // ---------- Válido ----------
+    // ---------- valido ----------
 
     @Test
     fun formularioCompleto_esValido() {
@@ -32,7 +32,7 @@ class AdiccionUiStateTest {
         assertTrue(state.esValido)
     }
 
-    // ---------- Inválido ----------
+    // ---------- invalido ----------
 
     @Test
     fun sinEstadoDelObjetivo_esInvalido() {
@@ -49,7 +49,7 @@ class AdiccionUiStateTest {
         assertFalse(completo.copy(accion = AccionProtectora.OTRO, accionOtro = "   ").esValido)
     }
 
-    // ---------- Borde ----------
+    // ---------- borde ----------
 
     @Test
     fun notasJustoEnElLimite_esValido() {

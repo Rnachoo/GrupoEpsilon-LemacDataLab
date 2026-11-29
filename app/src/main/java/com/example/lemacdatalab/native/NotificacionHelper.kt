@@ -14,8 +14,9 @@ import com.example.lemacdatalab.R
 
 object NotificacionHelper {
 
-    private const val CHANNEL_REGISTROS = "registros"
-    private const val ID_REGISTRO_GUARDADO = 1
+    private const val CHANNEL_RECORDATORIO = "recordatorio"
+    private const val CHANNEL_REGISTROS_ANTIGUO = "registros"
+    private const val ID_RECORDATORIO = 1
 
     // false si el usuario rechazó el permiso o apagó las notificaciones de la app
     fun notificacionesActivas(context: Context): Boolean {
@@ -27,8 +28,8 @@ object NotificacionHelper {
         return permisoConcedido && NotificationManagerCompat.from(context).areNotificationsEnabled()
     }
 
-    @Suppress("UNUSED_PARAMETER")
-    fun mostrarAlertaRegistroGuardado(context: Context, tipoFormulario: String, racha: Int) {
+    // texto generico y privado
+    fun mostrarRecordatorio(context: Context) {
         if (!notificacionesActivas(context)) return
         crearCanal(context)
 
@@ -36,17 +37,17 @@ object NotificacionHelper {
             PendingIntent.getActivity(context, 0, it, PendingIntent.FLAG_IMMUTABLE)
         }
 
-        // versión que se ve en la pantalla de bloqueo
-        val versionPublica = NotificationCompat.Builder(context, CHANNEL_REGISTROS)
+        // version de pantalla bloqueada
+        val versionPublica = NotificationCompat.Builder(context, CHANNEL_RECORDATORIO)
             .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("LemacDataLab")
             .setContentText("Tienes una notificación")
             .build()
 
-        val notificacion = NotificationCompat.Builder(context, CHANNEL_REGISTROS)
+        val notificacion = NotificationCompat.Builder(context, CHANNEL_RECORDATORIO)
             .setSmallIcon(R.drawable.ic_launcher_monochrome)
             .setContentTitle("LemacDataLab")
-            .setContentText("Registro guardado")
+            .setContentText("Es un buen momento para tu registro del día")
             .setVisibility(NotificationCompat.VISIBILITY_PRIVATE)
             .setPublicVersion(versionPublica)
             .setContentIntent(abrirApp)
@@ -54,19 +55,21 @@ object NotificacionHelper {
             .build()
 
         try {
-            NotificationManagerCompat.from(context).notify(ID_REGISTRO_GUARDADO, notificacion)
-        } catch (e: SecurityException) {
-
+            NotificationManagerCompat.from(context).notify(ID_RECORDATORIO, notificacion)
+        } catch (_: SecurityException) {
+            // permiso revocado
         }
     }
 
     private fun crearCanal(context: Context) {
         if (Build.VERSION.SDK_INT < Build.VERSION_CODES.O) return
+        val manager = context.getSystemService(NotificationManager::class.java)
+        manager.deleteNotificationChannel(CHANNEL_REGISTROS_ANTIGUO)
         val canal = NotificationChannel(
-            CHANNEL_REGISTROS,
-            "Registros guardados",
+            CHANNEL_RECORDATORIO,
+            "Recordatorio diario",
             NotificationManager.IMPORTANCE_DEFAULT
-        ).apply { description = "Aviso al guardar un formulario de autorregistro" }
-        context.getSystemService(NotificationManager::class.java).createNotificationChannel(canal)
+        ).apply { description = "Aviso diario para completar tu autorregistro" }
+        manager.createNotificationChannel(canal)
     }
 }

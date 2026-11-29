@@ -8,7 +8,7 @@ class ReglasSesionTest {
 
     private val hora = 60 * 60 * 1000L
 
-    // ---------- Token ----------
+    // ---------- token ----------
 
     @Test
     fun tokenRecienGuardado_esVigente() {
@@ -35,7 +35,7 @@ class ReglasSesionTest {
         assertFalse(tokenVigente(guardadoEnUtc = 5_000L, ahoraUtc = 4_000L, duracionMs = hora))
     }
 
-    // ---------- Segundo plano ----------
+    // ---------- segundo plano ----------
 
     @Test
     fun cincoMinutosExactosFuera_noCierraSesion() {

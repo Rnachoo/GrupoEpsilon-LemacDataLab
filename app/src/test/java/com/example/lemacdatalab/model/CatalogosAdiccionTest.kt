@@ -8,7 +8,7 @@ class CatalogosAdiccionTest {
 
     private val catalogosApi = CatalogosDto()
 
-    // ---------- Coinciden con la API ----------
+    // ---------- coinciden con la api ----------
 
     @Test
     fun desencadenantes_coincidenConLaApi() {
@@ -25,7 +25,7 @@ class CatalogosAdiccionTest {
         assertEquals(catalogosApi.estadosObjetivoAdiccion, EstadoObjetivo.entries.map { it.etiqueta })
     }
 
-    // ---------- «Otro (especificar)» ----------
+    // ---------- otro (especificar) ----------
 
     @Test
     fun desencadenanteYAccion_incluyenOtro() {

@@ -35,7 +35,7 @@ class SeguridadTest {
         context.deleteDatabase(nombreBase)
     }
 
-    // ---------- Token ----------
+    // ---------- token ----------
 
     @Test
     fun token_seGuardaCifradoYSeRecupera() {
@@ -72,7 +72,7 @@ class SeguridadTest {
         assertNull(AlmacenSeguro.obtenerToken())
     }
 
-    // ---------- Base de datos ----------
+    // ---------- base de datos ----------
 
     @Test
     fun claveDeLaBase_esEstable() {

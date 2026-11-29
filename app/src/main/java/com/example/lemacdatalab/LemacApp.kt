@@ -7,12 +7,14 @@ import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
 import com.example.lemacdatalab.data.SesionUsuario
 import com.example.lemacdatalab.data.seguridad.AlmacenSeguro
+import com.example.lemacdatalab.native.RecordatorioDiario
 
 class LemacApp : Application() {
 
     override fun onCreate() {
         super.onCreate()
         AlmacenSeguro.iniciar(this)
+        RecordatorioDiario.programar(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(CierrePorSegundoPlano)
     }
 }
