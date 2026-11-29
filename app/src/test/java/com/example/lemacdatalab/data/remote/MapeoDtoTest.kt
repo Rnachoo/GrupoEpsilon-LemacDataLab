@@ -6,7 +6,7 @@ import org.junit.Test
 
 class MapeoDtoTest {
 
-    // ---------- Login y perfil ----------
+    // ---------- login y perfil ----------
 
     @Test
     fun loginResponse_aUsuario_conservaIdYObjetivo() {
@@ -39,7 +39,7 @@ class MapeoDtoTest {
         assertNull(dto.aUsuario().objetivoPrueba)
     }
 
-    // ---------- Catálogos ----------
+    // ---------- catalogos ----------
 
     @Test
     fun catalogosDto_aCatalogos_noPierdeListas() {
@@ -57,7 +57,7 @@ class MapeoDtoTest {
         assertEquals(dto.estadosObjetivoAdiccion, catalogos.estadosObjetivoAdiccion)
     }
 
-    // ---------- Escala 0 a 4 ----------
+    // ---------- escala 0 a 4 ----------
 
     @Test
     fun registroAdiccionEnElBorde_conservaCraving4() {
