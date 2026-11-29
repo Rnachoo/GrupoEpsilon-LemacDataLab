@@ -13,3 +13,8 @@
 .externalNativeBuild
 .cxx
 local.properties
+
+# firma release
+*.jks
+*.keystore
+keystore.properties
