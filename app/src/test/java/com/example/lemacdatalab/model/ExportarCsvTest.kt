@@ -1,6 +1,7 @@
 package com.example.lemacdatalab.model
 
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
 
@@ -69,18 +70,18 @@ class ExportarCsvTest {
         val lineas = registrosACsv(registros).trim().lines()
 
         assertEquals(5, lineas.size)
-        assertTrue(lineas[0].startsWith("fecha,tipo,estado_registro,nivel_escala_0_4,etiqueta_escala,"))
-        assertTrue(lineas[1].contains("\"animo\",\"confirmado\",\"2\",\"Moderada\",\"1\",\"2\",\"7\",\"false\",\"false\",\"Ámbito Laboral\""))
-        assertTrue(lineas[2].contains("\"dbt\",\"editado\",\"4\",\"Severa\""))
-        assertTrue(lineas[2].contains("\"Mindfulness\",\"4\""))
-        assertTrue(lineas[3].contains("\"neurodesarrollo\",\"confirmado\",\"0\",\"Sin síntomas\""))
-        assertTrue(lineas[3].contains("\"Tarea\",\"0\",\"Lista de pasos\",\"Me ayudó\""))
-        assertTrue(lineas[4].contains("\"adicciones\",\"confirmado\",\"3\",\"Marcada\""))
-        assertTrue(lineas[4].contains("\"3\",\"Estrés o sobrecarga\",\"Salir a caminar o ejercicio\",\"Cumplido\",\"Caminata\""))
+        assertTrue(lineas[0].startsWith("Fecha;Hora;Ámbito;Estado del registro;Nivel (0 a 4);Etiqueta de la escala;"))
+        assertTrue(lineas[1].startsWith("2026-10-30;09:00:00;Ánimo;Confirmado;2;Moderada;1;2;7;No;No;Ámbito Laboral"))
+        assertTrue(lineas[2].contains("DBT;Editado;4;Severa"))
+        assertTrue(lineas[2].contains("Mindfulness;4"))
+        assertTrue(lineas[3].contains("Neurodesarrollo;Confirmado;0;Sin síntomas"))
+        assertTrue(lineas[3].contains("Tarea;0;Lista de pasos;Me ayudó"))
+        assertTrue(lineas[4].contains("Adicciones;Confirmado;3;Marcada"))
+        assertTrue(lineas[4].contains("3;Estrés o sobrecarga;Salir a caminar o ejercicio;Cumplido;Caminata"))
     }
 
     @Test
-    fun escapaComillasDoblesYComasEnNotasYCampos() {
+    fun escapaComillasDoblesEnNotasYCampos() {
         val registro = RegistroHistorial(
             idRegistro = 10,
             tipoArea = "dbt",
@@ -100,9 +101,28 @@ class ExportarCsvTest {
     }
 
     @Test
+    fun campoConPuntoYComa_seEncierraEntreComillasYElSimpleNo() {
+        val registro = RegistroHistorial(
+            idRegistro = 11,
+            tipoArea = "dbt",
+            fechaHoraCreacion = "2026-10-30 12:00:00",
+            notasOpcionales = "uno; dos",
+            nivelIntensidad = null,
+            contexto = null,
+            habilidad = "Mindfulness",
+            nivelImpulso = 1
+        )
+
+        val fila = registrosACsv(listOf(registro)).trim().lines()[1]
+
+        assertTrue(fila.contains("\"uno; dos\""))
+        assertFalse(fila.contains("\"Mindfulness\""))
+    }
+
+    @Test
     fun listaVacia_exportaSoloEncabezado() {
         val lineas = registrosACsv(emptyList()).trim().lines()
         assertEquals(1, lineas.size)
-        assertTrue(lineas[0].contains("craving,desencadenante,accion_protectora,estado_objetivo,notas"))
+        assertTrue(lineas[0].contains("Craving (0 a 4);Desencadenante;Acción protectora;Estado del objetivo;Notas"))
     }
 }
