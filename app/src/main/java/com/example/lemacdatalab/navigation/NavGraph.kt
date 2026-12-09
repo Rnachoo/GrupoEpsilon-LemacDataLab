@@ -2,7 +2,7 @@ package com.example.lemacdatalab.navigation
 
 import androidx.compose.runtime.Composable
 import androidx.lifecycle.Lifecycle
-import com.example.lemacdatalab.screens.MisDatosScreen
+import com.example.lemacdatalab.ui.screens.MisDatosScreen
 import androidx.navigation.NavHostController
 import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
@@ -10,17 +10,17 @@ import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.lemacdatalab.data.SesionUsuario
 import com.example.lemacdatalab.domain.RolUsuario
-import com.example.lemacdatalab.screens.AdiccionScreen
-import com.example.lemacdatalab.screens.AdminScreen
-import com.example.lemacdatalab.screens.DbtScreen
-import com.example.lemacdatalab.screens.EditorScreen
-import com.example.lemacdatalab.screens.HistorialScreen
-import com.example.lemacdatalab.screens.LoginScreen
-import com.example.lemacdatalab.screens.MenuScreen
-import com.example.lemacdatalab.screens.MoodScreen
-import com.example.lemacdatalab.screens.NeuroScreen
-import com.example.lemacdatalab.screens.RegistroHoyScreen
-import com.example.lemacdatalab.screens.SplashScreen
+import com.example.lemacdatalab.ui.screens.AdiccionScreen
+import com.example.lemacdatalab.ui.screens.AdminScreen
+import com.example.lemacdatalab.ui.screens.DbtScreen
+import com.example.lemacdatalab.ui.screens.EditorScreen
+import com.example.lemacdatalab.ui.screens.HistorialScreen
+import com.example.lemacdatalab.ui.screens.LoginScreen
+import com.example.lemacdatalab.ui.screens.MenuScreen
+import com.example.lemacdatalab.ui.screens.MoodScreen
+import com.example.lemacdatalab.ui.screens.NeuroScreen
+import com.example.lemacdatalab.ui.screens.RegistroHoyScreen
+import com.example.lemacdatalab.ui.screens.SplashScreen
 
 private fun NavHostController.volverSeguro() {
     val actual = currentBackStackEntry ?: return

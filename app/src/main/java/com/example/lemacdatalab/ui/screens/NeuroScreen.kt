@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.screens
+package com.example.lemacdatalab.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.gestures.detectTapGestures
@@ -43,20 +43,19 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lemacdatalab.ui.components.AdiccionSeccion
-import com.example.lemacdatalab.ui.components.AlertaValorCriticoDialog
+import com.example.lemacdatalab.ui.components.NeuroSeccion
 import com.example.lemacdatalab.native.vibrarAlGuardar
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
 import com.example.lemacdatalab.ui.theme.LemacSurfaceWarm
-import com.example.lemacdatalab.viewmodel.AdiccionViewModel
+import com.example.lemacdatalab.viewmodel.NeuroViewModel
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
-fun AdiccionScreen(
+fun NeuroScreen(
     onBack: () -> Unit,
-    idRegistro: Int? = null, // null es registro nuevo
-    viewModel: AdiccionViewModel = viewModel()
+    idRegistro: Int? = null, // null = registro nuevo; con valor = editar ese registro
+    viewModel: NeuroViewModel = viewModel()
 ) {
     val state by viewModel.uiState.collectAsState()
     val snackbarHostState = remember { SnackbarHostState() }
@@ -72,24 +71,13 @@ fun AdiccionScreen(
     LaunchedEffect(state.guardado) {
         if (state.guardado) {
             vibrarAlGuardar(context, esError = false)
-            if (!state.alertaCritica) {
-                val mensaje = if (state.esEdicion) "Cambios guardados correctamente"
-                else "Registro de Adicciones guardado"
-                scope.launch { snackbarHostState.showSnackbar(mensaje) }
-                viewModel.onGuardadoConsumido()
-                onBack()
-            }
+            // El mensaje se calcula antes de limpiar el estado
+            val mensaje = if (state.esEdicion) "Cambios guardados correctamente"
+            else "Registro de Neurodesarrollo guardado"
+            scope.launch { snackbarHostState.showSnackbar(mensaje) }
+            viewModel.onGuardadoConsumido()
+            onBack()
         }
-    }
-
-    // craving 4 abre contencion
-    if (state.guardado && state.alertaCritica) {
-        AlertaValorCriticoDialog(
-            onCerrar = {
-                viewModel.onGuardadoConsumido()
-                onBack()
-            }
-        )
     }
 
     Scaffold(
@@ -99,7 +87,7 @@ fun AdiccionScreen(
             TopAppBar(
                 title = {
                     Text(
-                        text = if (state.esEdicion) "Editar Adicciones" else "Adicciones",
+                        text = if (state.esEdicion) "Editar Neurodesarrollo" else "Neurodesarrollo",
                         fontWeight = FontWeight.Bold,
                         color = LemacGreenDark
                     )
@@ -142,14 +130,13 @@ fun AdiccionScreen(
                 .verticalScroll(rememberScrollState())
                 .padding(horizontal = 20.dp, vertical = 12.dp)
         ) {
-            AdiccionSeccion(
+            NeuroSeccion(
                 state = state,
-                onCravingChange = viewModel::onCravingChange,
-                onDesencadenanteChange = viewModel::onDesencadenanteChange,
-                onDesencadenanteOtroChange = viewModel::onDesencadenanteOtroChange,
-                onAccionChange = viewModel::onAccionChange,
-                onAccionOtroChange = viewModel::onAccionOtroChange,
-                onEstadoObjetivoChange = viewModel::onEstadoObjetivoChange,
+                onTipoEntradaChange = viewModel::onTipoEntradaChange,
+                onIntensidadChange = viewModel::onIntensidadChange,
+                onEstrategiaChange = viewModel::onEstrategiaChange,
+                onEstrategiaOtroChange = viewModel::onEstrategiaOtroChange,
+                onResultadoChange = viewModel::onResultadoChange,
                 onNotasChange = viewModel::onNotasChange
             )
 

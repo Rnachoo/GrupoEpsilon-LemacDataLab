@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.screens
+package com.example.lemacdatalab.ui.screens
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.border

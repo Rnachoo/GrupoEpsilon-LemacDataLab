@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.screens
+package com.example.lemacdatalab.ui.screens
 
 import android.Manifest
 import android.content.pm.PackageManager
