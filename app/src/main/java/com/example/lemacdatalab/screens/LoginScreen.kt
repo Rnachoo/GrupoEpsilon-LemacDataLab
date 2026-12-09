@@ -39,9 +39,9 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lemacdatalab.components.DeslindeCard
-import com.example.lemacdatalab.components.ErrorConexionCard
-import com.example.lemacdatalab.components.IdSinteticoCard
+import com.example.lemacdatalab.ui.components.DeslindeCard
+import com.example.lemacdatalab.ui.components.ErrorConexionCard
+import com.example.lemacdatalab.ui.components.IdSinteticoCard
 import com.example.lemacdatalab.domain.RolUsuario
 import com.example.lemacdatalab.ui.theme.FondoClaro
 import com.example.lemacdatalab.ui.theme.SuperficieBlanca

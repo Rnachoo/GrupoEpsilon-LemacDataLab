@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.components
+package com.example.lemacdatalab.ui.components
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column

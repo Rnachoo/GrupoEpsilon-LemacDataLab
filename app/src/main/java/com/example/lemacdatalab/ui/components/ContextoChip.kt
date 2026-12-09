@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.components
+package com.example.lemacdatalab.ui.components
 
 import androidx.compose.animation.animateColorAsState
 import androidx.compose.animation.core.Spring

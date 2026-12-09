@@ -50,10 +50,10 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lemacdatalab.components.ContenidoDiarioCard
-import com.example.lemacdatalab.components.GraficoEvolucionAmbitoCard
-import com.example.lemacdatalab.components.LecturaModalDialog
-import com.example.lemacdatalab.components.TarjetaLineaEmergencia
+import com.example.lemacdatalab.ui.components.ContenidoDiarioCard
+import com.example.lemacdatalab.ui.components.GraficoEvolucionAmbitoCard
+import com.example.lemacdatalab.ui.components.LecturaModalDialog
+import com.example.lemacdatalab.ui.components.TarjetaLineaEmergencia
 import com.example.lemacdatalab.data.SesionUsuario
 import com.example.lemacdatalab.domain.RegistroHistorial
 import com.example.lemacdatalab.native.LINEAS_AYUDA

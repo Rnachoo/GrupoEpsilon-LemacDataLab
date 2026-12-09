@@ -53,9 +53,9 @@ import androidx.compose.ui.unit.sp
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lemacdatalab.components.ErrorConexionCard
-import com.example.lemacdatalab.components.RecordatorioCard
-import com.example.lemacdatalab.components.SelectorHoraDialog
+import com.example.lemacdatalab.ui.components.ErrorConexionCard
+import com.example.lemacdatalab.ui.components.RecordatorioCard
+import com.example.lemacdatalab.ui.components.SelectorHoraDialog
 import com.example.lemacdatalab.native.compartirRegistrosCsv
 import com.example.lemacdatalab.ui.theme.LemacBorderSoft
 import com.example.lemacdatalab.ui.theme.LemacGreenDark

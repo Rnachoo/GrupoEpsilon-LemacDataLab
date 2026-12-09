@@ -60,11 +60,11 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lemacdatalab.components.AdiccionSeccion
-import com.example.lemacdatalab.components.AlertaValorCriticoDialog
-import com.example.lemacdatalab.components.AnimoSeccion
-import com.example.lemacdatalab.components.DbtSeccion
-import com.example.lemacdatalab.components.NeuroSeccion
+import com.example.lemacdatalab.ui.components.AdiccionSeccion
+import com.example.lemacdatalab.ui.components.AlertaValorCriticoDialog
+import com.example.lemacdatalab.ui.components.AnimoSeccion
+import com.example.lemacdatalab.ui.components.DbtSeccion
+import com.example.lemacdatalab.ui.components.NeuroSeccion
 import com.example.lemacdatalab.domain.AmbitoRegistro
 import com.example.lemacdatalab.domain.EstadoAmbito
 import com.example.lemacdatalab.native.vibrarAlGuardar

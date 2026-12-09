@@ -72,7 +72,7 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lemacdatalab.components.GraficoEvolucionAmbitoCard
+import com.example.lemacdatalab.ui.components.GraficoEvolucionAmbitoCard
 import com.example.lemacdatalab.domain.AMBITOS_EVOLUCION
 import com.example.lemacdatalab.domain.ESCALA_MAX
 import com.example.lemacdatalab.domain.PERIODOS_CARTA_ANIMO

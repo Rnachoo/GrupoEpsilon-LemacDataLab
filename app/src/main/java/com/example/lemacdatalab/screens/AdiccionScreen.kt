@@ -43,8 +43,8 @@ import androidx.compose.ui.platform.LocalSoftwareKeyboardController
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
-import com.example.lemacdatalab.components.AdiccionSeccion
-import com.example.lemacdatalab.components.AlertaValorCriticoDialog
+import com.example.lemacdatalab.ui.components.AdiccionSeccion
+import com.example.lemacdatalab.ui.components.AlertaValorCriticoDialog
 import com.example.lemacdatalab.native.vibrarAlGuardar
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
 import com.example.lemacdatalab.ui.theme.LemacSurfaceWarm
