@@ -1,6 +1,5 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
-import com.example.lemacdatalab.domain.*
 
 import com.example.lemacdatalab.data.remote.CatalogosDto
 import org.junit.Assert.assertEquals
