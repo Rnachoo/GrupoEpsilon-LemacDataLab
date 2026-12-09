@@ -1,20 +1,13 @@
-package com.example.lemacdatalab.viewmodel
+package com.example.lemacdatalab.domain
 
-import com.example.lemacdatalab.domain.AccionProtectora
-import com.example.lemacdatalab.domain.ContextoMood
-import com.example.lemacdatalab.domain.DatosAdiccion
-import com.example.lemacdatalab.domain.DatosAnimo
-import com.example.lemacdatalab.domain.DatosNeuro
-import com.example.lemacdatalab.domain.DesencadenanteAdiccion
-import com.example.lemacdatalab.domain.EntradaAdiccion
-import com.example.lemacdatalab.domain.EntradaAnimo
-import com.example.lemacdatalab.domain.EntradaDbt
-import com.example.lemacdatalab.domain.EntradaNeuro
-import com.example.lemacdatalab.domain.EstrategiaNeuro
-import com.example.lemacdatalab.domain.HORAS_SUENO_MAX
-import com.example.lemacdatalab.domain.HabilidadDbt
-import com.example.lemacdatalab.domain.esOtroValido
-import com.example.lemacdatalab.domain.sonNotasValidas
+import com.example.lemacdatalab.viewmodel.AdiccionUiState
+import com.example.lemacdatalab.viewmodel.AdiccionViewModel
+import com.example.lemacdatalab.viewmodel.DbtUiState
+import com.example.lemacdatalab.viewmodel.DbtViewModel
+import com.example.lemacdatalab.viewmodel.MoodUiState
+import com.example.lemacdatalab.viewmodel.MoodViewModel
+import com.example.lemacdatalab.viewmodel.NeuroUiState
+import com.example.lemacdatalab.viewmodel.NeuroViewModel
 
 // ---------- Ánimo ----------
 

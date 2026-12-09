@@ -45,11 +45,11 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lemacdatalab.components.AlertaValorCriticoDialog
 import com.example.lemacdatalab.components.DbtSeccion
+import com.example.lemacdatalab.domain.formularioValido
 import com.example.lemacdatalab.native.vibrarAlGuardar
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
 import com.example.lemacdatalab.ui.theme.LemacSurfaceWarm
 import com.example.lemacdatalab.viewmodel.DbtViewModel
-import com.example.lemacdatalab.viewmodel.formularioValido
 import kotlinx.coroutines.launch
 
 @OptIn(ExperimentalMaterial3Api::class)

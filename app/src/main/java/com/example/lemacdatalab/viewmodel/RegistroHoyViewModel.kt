@@ -22,6 +22,8 @@ import com.example.lemacdatalab.domain.HabilidadDbt
 import com.example.lemacdatalab.domain.MAX_OTRO
 import com.example.lemacdatalab.domain.ResultadoNeuro
 import com.example.lemacdatalab.domain.TipoEntradaNeuro
+import com.example.lemacdatalab.domain.aEntrada
+import com.example.lemacdatalab.domain.conErrores
 import com.example.lemacdatalab.domain.hayValorCritico
 import com.example.lemacdatalab.domain.sonNotasValidas
 import kotlinx.coroutines.flow.MutableStateFlow

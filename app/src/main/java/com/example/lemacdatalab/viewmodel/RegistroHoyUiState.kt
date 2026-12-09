@@ -3,6 +3,7 @@ package com.example.lemacdatalab.viewmodel
 import com.example.lemacdatalab.domain.AmbitoRegistro
 import com.example.lemacdatalab.domain.EstadoAmbito
 import com.example.lemacdatalab.domain.estadoAmbito
+import com.example.lemacdatalab.domain.formularioValido
 import com.example.lemacdatalab.domain.puedeGuardarRegistroHoy
 
 // Estado de «Registro de hoy»: reutiliza el estado de formulario de cada ámbito
