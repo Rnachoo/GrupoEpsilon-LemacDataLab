@@ -45,7 +45,7 @@ import androidx.compose.ui.unit.dp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lemacdatalab.components.AlertaValorCriticoDialog
 import com.example.lemacdatalab.components.AnimoSeccion
-import com.example.lemacdatalab.model.ContextoMood
+import com.example.lemacdatalab.domain.ContextoMood
 import com.example.lemacdatalab.native.vibrarAlGuardar
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
 import com.example.lemacdatalab.ui.theme.LemacSurfaceWarm

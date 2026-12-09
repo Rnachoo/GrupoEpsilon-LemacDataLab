@@ -73,10 +73,10 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lemacdatalab.components.GraficoEvolucionAmbitoCard
-import com.example.lemacdatalab.model.AMBITOS_EVOLUCION
-import com.example.lemacdatalab.model.ESCALA_MAX
-import com.example.lemacdatalab.model.PERIODOS_CARTA_ANIMO
-import com.example.lemacdatalab.model.RegistroHistorial
+import com.example.lemacdatalab.domain.AMBITOS_EVOLUCION
+import com.example.lemacdatalab.domain.ESCALA_MAX
+import com.example.lemacdatalab.domain.PERIODOS_CARTA_ANIMO
+import com.example.lemacdatalab.domain.RegistroHistorial
 import com.example.lemacdatalab.viewmodel.EstadoSyncUi
 import com.example.lemacdatalab.viewmodel.FiltroTipoRegistro
 import com.example.lemacdatalab.viewmodel.HistorialViewModel

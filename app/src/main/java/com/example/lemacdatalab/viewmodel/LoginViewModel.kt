@@ -11,7 +11,7 @@ import com.example.lemacdatalab.data.repository.CatalogosRepository
 import com.example.lemacdatalab.data.repository.ConsentimientoRepository
 import com.example.lemacdatalab.data.repository.ResultadoLogin
 import com.example.lemacdatalab.data.repository.UsuarioRepository
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.RolUsuario
 import com.example.lemacdatalab.model.Usuario
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow

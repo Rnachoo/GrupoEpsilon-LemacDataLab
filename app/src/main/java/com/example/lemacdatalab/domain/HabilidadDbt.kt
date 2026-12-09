@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 // Opciones de habilidades para el formulario DBT
 enum class HabilidadDbt(val etiqueta: String) {

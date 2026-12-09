@@ -6,11 +6,11 @@ import android.content.BroadcastReceiver
 import android.content.Context
 import android.content.Intent
 import androidx.core.content.edit
-import com.example.lemacdatalab.model.ConfigRecordatorio
-import com.example.lemacdatalab.model.HORA_RECORDATORIO_DEFECTO
-import com.example.lemacdatalab.model.MINUTO_RECORDATORIO_DEFECTO
-import com.example.lemacdatalab.model.esHoraValida
-import com.example.lemacdatalab.model.proximoRecordatorioMs
+import com.example.lemacdatalab.domain.ConfigRecordatorio
+import com.example.lemacdatalab.domain.HORA_RECORDATORIO_DEFECTO
+import com.example.lemacdatalab.domain.MINUTO_RECORDATORIO_DEFECTO
+import com.example.lemacdatalab.domain.esHoraValida
+import com.example.lemacdatalab.domain.proximoRecordatorioMs
 
 object RecordatorioDiario {
 

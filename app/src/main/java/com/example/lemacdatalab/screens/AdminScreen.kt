@@ -40,8 +40,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lemacdatalab.data.SesionUsuario
-import com.example.lemacdatalab.model.ResumenCuenta
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.ResumenCuenta
+import com.example.lemacdatalab.domain.RolUsuario
 import com.example.lemacdatalab.ui.theme.LemacBorderSoft
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
 import com.example.lemacdatalab.ui.theme.LemacNoteBg

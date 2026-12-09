@@ -1,8 +1,8 @@
 package com.example.lemacdatalab.viewmodel
 
-import com.example.lemacdatalab.model.AccionProtectora
-import com.example.lemacdatalab.model.DesencadenanteAdiccion
-import com.example.lemacdatalab.model.EstadoObjetivo
+import com.example.lemacdatalab.domain.AccionProtectora
+import com.example.lemacdatalab.domain.DesencadenanteAdiccion
+import com.example.lemacdatalab.domain.EstadoObjetivo
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test

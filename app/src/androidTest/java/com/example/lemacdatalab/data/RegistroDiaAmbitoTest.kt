@@ -4,7 +4,7 @@ import androidx.room.Room
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import androidx.test.platform.app.InstrumentationRegistry
 import com.example.lemacdatalab.data.repository.RoomRegistroRepository
-import com.example.lemacdatalab.model.DatosAnimo
+import com.example.lemacdatalab.domain.DatosAnimo
 import kotlinx.coroutines.flow.first
 import kotlinx.coroutines.runBlocking
 import org.junit.After

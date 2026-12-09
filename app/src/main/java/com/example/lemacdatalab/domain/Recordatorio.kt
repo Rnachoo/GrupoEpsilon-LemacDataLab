@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 import java.util.Calendar
 import java.util.TimeZone

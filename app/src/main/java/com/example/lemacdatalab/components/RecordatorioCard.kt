@@ -32,8 +32,8 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.lemacdatalab.model.ConfigRecordatorio
-import com.example.lemacdatalab.model.formatearHora
+import com.example.lemacdatalab.domain.ConfigRecordatorio
+import com.example.lemacdatalab.domain.formatearHora
 import com.example.lemacdatalab.ui.theme.LemacBorderSoft
 import com.example.lemacdatalab.ui.theme.SuperficieBlanca
 import com.example.lemacdatalab.ui.theme.TextoPrincipal

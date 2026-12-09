@@ -5,7 +5,7 @@ import androidx.lifecycle.AndroidViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.lemacdatalab.data.AppDatabase
 import com.example.lemacdatalab.data.repository.AdminRepository
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.RolUsuario
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.combine

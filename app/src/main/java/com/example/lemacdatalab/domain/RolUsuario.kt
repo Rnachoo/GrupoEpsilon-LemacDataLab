@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 enum class RolUsuario(val prefijo: String, val titulo: String, val idDemo: String) {
     USUARIO(prefijo = "AX-", titulo = "Persona Usuaria", idDemo = "AX-7B99"),

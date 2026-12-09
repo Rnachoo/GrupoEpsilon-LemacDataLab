@@ -1,10 +1,10 @@
 package com.example.lemacdatalab.viewmodel
 
-import com.example.lemacdatalab.model.EstrategiaNeuro
-import com.example.lemacdatalab.model.ResultadoNeuro
-import com.example.lemacdatalab.model.TipoEntradaNeuro
-import com.example.lemacdatalab.model.esOtroValido
-import com.example.lemacdatalab.model.sonNotasValidas
+import com.example.lemacdatalab.domain.EstrategiaNeuro
+import com.example.lemacdatalab.domain.ResultadoNeuro
+import com.example.lemacdatalab.domain.TipoEntradaNeuro
+import com.example.lemacdatalab.domain.esOtroValido
+import com.example.lemacdatalab.domain.sonNotasValidas
 
 data class NeuroUiState(
     val tipoEntrada: TipoEntradaNeuro? = null,

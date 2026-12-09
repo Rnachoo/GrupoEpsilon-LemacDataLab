@@ -1,5 +1,7 @@
 package com.example.lemacdatalab.model
 
+import com.example.lemacdatalab.domain.*
+
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.util.Calendar

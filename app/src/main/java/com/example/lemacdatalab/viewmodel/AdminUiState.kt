@@ -1,6 +1,6 @@
 package com.example.lemacdatalab.viewmodel
 
-import com.example.lemacdatalab.model.ResumenCuenta
+import com.example.lemacdatalab.domain.ResumenCuenta
 
 data class AdminUiState(
     val totalRegistros: Int = 0,

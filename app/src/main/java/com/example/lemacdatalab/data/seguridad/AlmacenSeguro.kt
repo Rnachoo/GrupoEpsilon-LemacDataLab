@@ -6,7 +6,7 @@ import android.security.keystore.KeyGenParameterSpec
 import android.security.keystore.KeyProperties
 import android.util.Base64
 import androidx.core.content.edit
-import com.example.lemacdatalab.model.tokenVigente
+import com.example.lemacdatalab.domain.tokenVigente
 import java.security.KeyStore
 import java.security.SecureRandom
 import javax.crypto.Cipher

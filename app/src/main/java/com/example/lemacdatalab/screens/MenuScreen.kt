@@ -55,7 +55,7 @@ import com.example.lemacdatalab.components.GraficoEvolucionAmbitoCard
 import com.example.lemacdatalab.components.LecturaModalDialog
 import com.example.lemacdatalab.components.TarjetaLineaEmergencia
 import com.example.lemacdatalab.data.SesionUsuario
-import com.example.lemacdatalab.model.RegistroHistorial
+import com.example.lemacdatalab.domain.RegistroHistorial
 import com.example.lemacdatalab.native.LINEAS_AYUDA
 import com.example.lemacdatalab.native.NotificacionHelper
 import com.example.lemacdatalab.native.compartirLecturaDiaria

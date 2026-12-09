@@ -9,21 +9,21 @@ import com.example.lemacdatalab.data.remote.RegistroDto
 import com.example.lemacdatalab.data.remote.ResultadoConflicto
 import com.example.lemacdatalab.data.remote.resolverConflicto
 import com.example.lemacdatalab.model.AdiccionDetalle
-import com.example.lemacdatalab.model.DatosAdiccion
-import com.example.lemacdatalab.model.DatosAnimo
-import com.example.lemacdatalab.model.DatosNeuro
+import com.example.lemacdatalab.domain.DatosAdiccion
+import com.example.lemacdatalab.domain.DatosAnimo
+import com.example.lemacdatalab.domain.DatosNeuro
 import com.example.lemacdatalab.model.DbtDetalle
-import com.example.lemacdatalab.model.EntradaAdiccion
-import com.example.lemacdatalab.model.EntradaAnimo
-import com.example.lemacdatalab.model.EntradaDbt
-import com.example.lemacdatalab.model.EntradaHoy
-import com.example.lemacdatalab.model.EntradaNeuro
+import com.example.lemacdatalab.domain.EntradaAdiccion
+import com.example.lemacdatalab.domain.EntradaAnimo
+import com.example.lemacdatalab.domain.EntradaDbt
+import com.example.lemacdatalab.domain.EntradaHoy
+import com.example.lemacdatalab.domain.EntradaNeuro
 import com.example.lemacdatalab.model.MoodDetalle
 import com.example.lemacdatalab.model.NeuroDetalle
-import com.example.lemacdatalab.model.RegistroHistorial
+import com.example.lemacdatalab.domain.RegistroHistorial
 import com.example.lemacdatalab.model.RegistroMaestro
 import com.example.lemacdatalab.model.RegistroVersion
-import com.example.lemacdatalab.model.nivelResumenAnimo
+import com.example.lemacdatalab.domain.nivelResumenAnimo
 import kotlinx.coroutines.flow.Flow
 
 @Dao

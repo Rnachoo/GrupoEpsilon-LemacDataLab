@@ -2,7 +2,7 @@ package com.example.lemacdatalab.data.dao
 
 import androidx.room.Dao
 import androidx.room.Query
-import com.example.lemacdatalab.model.ResumenCuenta
+import com.example.lemacdatalab.domain.ResumenCuenta
 import kotlinx.coroutines.flow.Flow
 
 // Solo métricas agregadas (COUNT / MAX). Nunca se leen notas ni escalas.

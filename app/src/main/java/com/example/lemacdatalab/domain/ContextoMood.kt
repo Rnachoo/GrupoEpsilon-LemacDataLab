@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 enum class ContextoMood(val etiqueta: String) {
     LABORAL("Ámbito Laboral"),
     RELACIONES("Relaciones Int."),

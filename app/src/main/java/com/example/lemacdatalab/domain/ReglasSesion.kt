@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 const val LIMITE_SEGUNDO_PLANO_MS = 5 * 60 * 1000L
 

@@ -1,20 +1,20 @@
 package com.example.lemacdatalab.data.remote
 
 import com.example.lemacdatalab.model.AdiccionDetalle
-import com.example.lemacdatalab.model.ContextoMood
+import com.example.lemacdatalab.domain.ContextoMood
 import com.example.lemacdatalab.model.DbtDetalle
-import com.example.lemacdatalab.model.EstrategiaNeuro
-import com.example.lemacdatalab.model.HabilidadDbt
+import com.example.lemacdatalab.domain.EstrategiaNeuro
+import com.example.lemacdatalab.domain.HabilidadDbt
 import com.example.lemacdatalab.model.MoodDetalle
 import com.example.lemacdatalab.model.NeuroDetalle
-import com.example.lemacdatalab.model.RegistroHistorial
+import com.example.lemacdatalab.domain.RegistroHistorial
 import com.example.lemacdatalab.model.RegistroMaestro
 import com.example.lemacdatalab.model.RegistroVersion
-import com.example.lemacdatalab.model.ResultadoNeuro
-import com.example.lemacdatalab.model.TipoEntradaNeuro
+import com.example.lemacdatalab.domain.ResultadoNeuro
+import com.example.lemacdatalab.domain.TipoEntradaNeuro
 import com.example.lemacdatalab.model.Usuario
-import com.example.lemacdatalab.model.esEscalaValida
-import com.example.lemacdatalab.model.nivelResumenAnimo
+import com.example.lemacdatalab.domain.esEscalaValida
+import com.example.lemacdatalab.domain.nivelResumenAnimo
 
 data class LoginRequestDto(
     val identificadorSintetico: String

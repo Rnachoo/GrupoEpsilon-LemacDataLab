@@ -65,8 +65,8 @@ import com.example.lemacdatalab.components.AlertaValorCriticoDialog
 import com.example.lemacdatalab.components.AnimoSeccion
 import com.example.lemacdatalab.components.DbtSeccion
 import com.example.lemacdatalab.components.NeuroSeccion
-import com.example.lemacdatalab.model.AmbitoRegistro
-import com.example.lemacdatalab.model.EstadoAmbito
+import com.example.lemacdatalab.domain.AmbitoRegistro
+import com.example.lemacdatalab.domain.EstadoAmbito
 import com.example.lemacdatalab.native.vibrarAlGuardar
 import com.example.lemacdatalab.ui.theme.LemacBorderSoft
 import com.example.lemacdatalab.ui.theme.LemacGreenDark

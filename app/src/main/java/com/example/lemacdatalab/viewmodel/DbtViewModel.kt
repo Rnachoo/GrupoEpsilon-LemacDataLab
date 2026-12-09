@@ -8,9 +8,9 @@ import com.example.lemacdatalab.data.repository.RegistroRepository
 import com.example.lemacdatalab.data.repository.RoomRegistroRepository
 import com.example.lemacdatalab.data.SesionUsuario
 import com.example.lemacdatalab.data.repository.UsuarioRepository
-import com.example.lemacdatalab.model.HabilidadDbt
-import com.example.lemacdatalab.model.MAX_OTRO
-import com.example.lemacdatalab.model.esIntensidadEmocionalCritica
+import com.example.lemacdatalab.domain.HabilidadDbt
+import com.example.lemacdatalab.domain.MAX_OTRO
+import com.example.lemacdatalab.domain.esIntensidadEmocionalCritica
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow

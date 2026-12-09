@@ -1,7 +1,7 @@
 package com.example.lemacdatalab.data.repository
 
 import com.example.lemacdatalab.data.dao.AdminDao
-import com.example.lemacdatalab.model.ResumenCuenta
+import com.example.lemacdatalab.domain.ResumenCuenta
 import kotlinx.coroutines.flow.Flow
 
 class AdminRepository(private val dao: AdminDao) {

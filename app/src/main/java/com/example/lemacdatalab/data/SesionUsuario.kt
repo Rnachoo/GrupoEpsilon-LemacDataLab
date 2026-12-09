@@ -4,9 +4,9 @@ import android.content.Context
 import android.os.SystemClock
 import androidx.core.content.edit
 import com.example.lemacdatalab.data.seguridad.AlmacenSeguro
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.RolUsuario
 import com.example.lemacdatalab.model.Usuario
-import com.example.lemacdatalab.model.superaSegundoPlano
+import com.example.lemacdatalab.domain.superaSegundoPlano
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale

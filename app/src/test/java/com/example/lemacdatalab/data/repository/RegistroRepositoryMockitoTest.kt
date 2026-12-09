@@ -4,11 +4,11 @@ import com.example.lemacdatalab.data.dao.RegistroDetalleDao
 import com.example.lemacdatalab.data.remote.ApiService
 import com.example.lemacdatalab.data.remote.RegistroDto
 import com.example.lemacdatalab.model.AdiccionDetalle
-import com.example.lemacdatalab.model.DatosNeuro
+import com.example.lemacdatalab.domain.DatosNeuro
 import com.example.lemacdatalab.model.DbtDetalle
 import com.example.lemacdatalab.model.MoodDetalle
 import com.example.lemacdatalab.model.NeuroDetalle
-import com.example.lemacdatalab.model.RegistroHistorial
+import com.example.lemacdatalab.domain.RegistroHistorial
 import com.example.lemacdatalab.model.RegistroMaestro
 import com.example.lemacdatalab.model.RegistroVersion
 import kotlinx.coroutines.flow.Flow

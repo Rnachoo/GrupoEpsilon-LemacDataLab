@@ -28,10 +28,10 @@ import androidx.compose.ui.semantics.semantics
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import com.example.lemacdatalab.model.ESCALA_MAX
-import com.example.lemacdatalab.model.ESCALA_MIN
-import com.example.lemacdatalab.model.ETIQUETAS_ESCALA
-import com.example.lemacdatalab.model.etiquetaEscala
+import com.example.lemacdatalab.domain.ESCALA_MAX
+import com.example.lemacdatalab.domain.ESCALA_MIN
+import com.example.lemacdatalab.domain.ETIQUETAS_ESCALA
+import com.example.lemacdatalab.domain.etiquetaEscala
 import com.example.lemacdatalab.native.vibrarTic
 import com.example.lemacdatalab.ui.theme.WarmHighAccent
 import com.example.lemacdatalab.ui.theme.WarmHighBg

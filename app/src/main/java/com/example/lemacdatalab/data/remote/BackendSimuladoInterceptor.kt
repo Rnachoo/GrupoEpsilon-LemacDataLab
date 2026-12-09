@@ -2,7 +2,7 @@ package com.example.lemacdatalab.data.remote
 
 import android.content.Context
 import com.example.lemacdatalab.model.RegistroVersion
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.RolUsuario
 import com.google.gson.Gson
 import com.google.gson.GsonBuilder
 import okhttp3.Interceptor

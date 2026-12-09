@@ -52,10 +52,10 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.lemacdatalab.model.AccionProtectora
-import com.example.lemacdatalab.model.DesencadenanteAdiccion
-import com.example.lemacdatalab.model.EstadoObjetivo
-import com.example.lemacdatalab.model.MAX_OTRO
+import com.example.lemacdatalab.domain.AccionProtectora
+import com.example.lemacdatalab.domain.DesencadenanteAdiccion
+import com.example.lemacdatalab.domain.EstadoObjetivo
+import com.example.lemacdatalab.domain.MAX_OTRO
 import com.example.lemacdatalab.ui.theme.LemacBorderSoft
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
 import com.example.lemacdatalab.ui.theme.LemacNoteBg

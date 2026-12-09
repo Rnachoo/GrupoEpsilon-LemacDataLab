@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 enum class TipoEntradaNeuro(val etiqueta: String) {
     RUTINA("Rutina"),

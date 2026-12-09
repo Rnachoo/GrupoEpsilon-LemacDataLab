@@ -42,7 +42,7 @@ import androidx.lifecycle.viewmodel.compose.viewModel
 import com.example.lemacdatalab.components.DeslindeCard
 import com.example.lemacdatalab.components.ErrorConexionCard
 import com.example.lemacdatalab.components.IdSinteticoCard
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.RolUsuario
 import com.example.lemacdatalab.ui.theme.FondoClaro
 import com.example.lemacdatalab.ui.theme.SuperficieBlanca
 import com.example.lemacdatalab.ui.theme.TextoPrincipal

@@ -1,20 +1,20 @@
 package com.example.lemacdatalab.viewmodel
 
-import com.example.lemacdatalab.model.AccionProtectora
-import com.example.lemacdatalab.model.ContextoMood
-import com.example.lemacdatalab.model.DatosAdiccion
-import com.example.lemacdatalab.model.DatosAnimo
-import com.example.lemacdatalab.model.DatosNeuro
-import com.example.lemacdatalab.model.DesencadenanteAdiccion
-import com.example.lemacdatalab.model.EntradaAdiccion
-import com.example.lemacdatalab.model.EntradaAnimo
-import com.example.lemacdatalab.model.EntradaDbt
-import com.example.lemacdatalab.model.EntradaNeuro
-import com.example.lemacdatalab.model.EstrategiaNeuro
-import com.example.lemacdatalab.model.HORAS_SUENO_MAX
-import com.example.lemacdatalab.model.HabilidadDbt
-import com.example.lemacdatalab.model.esOtroValido
-import com.example.lemacdatalab.model.sonNotasValidas
+import com.example.lemacdatalab.domain.AccionProtectora
+import com.example.lemacdatalab.domain.ContextoMood
+import com.example.lemacdatalab.domain.DatosAdiccion
+import com.example.lemacdatalab.domain.DatosAnimo
+import com.example.lemacdatalab.domain.DatosNeuro
+import com.example.lemacdatalab.domain.DesencadenanteAdiccion
+import com.example.lemacdatalab.domain.EntradaAdiccion
+import com.example.lemacdatalab.domain.EntradaAnimo
+import com.example.lemacdatalab.domain.EntradaDbt
+import com.example.lemacdatalab.domain.EntradaNeuro
+import com.example.lemacdatalab.domain.EstrategiaNeuro
+import com.example.lemacdatalab.domain.HORAS_SUENO_MAX
+import com.example.lemacdatalab.domain.HabilidadDbt
+import com.example.lemacdatalab.domain.esOtroValido
+import com.example.lemacdatalab.domain.sonNotasValidas
 
 // ---------- Ánimo ----------
 

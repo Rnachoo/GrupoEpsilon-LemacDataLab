@@ -4,7 +4,7 @@ import com.example.lemacdatalab.data.dao.CatalogoDao
 import com.example.lemacdatalab.data.remote.ApiService
 import com.example.lemacdatalab.data.remote.aCatalogos
 import com.example.lemacdatalab.model.CatalogoCache
-import com.example.lemacdatalab.model.Catalogos
+import com.example.lemacdatalab.domain.Catalogos
 import com.google.gson.Gson
 import retrofit2.HttpException
 import java.io.IOException

@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 // Separador de columnas: punto y coma, porque Excel en español (Chile) lo usa por defecto
 internal const val SEPARADOR_CSV = ";"

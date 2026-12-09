@@ -1,6 +1,6 @@
 package com.example.lemacdatalab.viewmodel
 
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.RolUsuario
 
 data class LoginUiState(
     val idSintetico: String = "",

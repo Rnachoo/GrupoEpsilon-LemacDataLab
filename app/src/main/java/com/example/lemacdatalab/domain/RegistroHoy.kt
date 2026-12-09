@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 // Los 4 ámbitos de «Registro de hoy»
 enum class AmbitoRegistro(val etiqueta: String) {

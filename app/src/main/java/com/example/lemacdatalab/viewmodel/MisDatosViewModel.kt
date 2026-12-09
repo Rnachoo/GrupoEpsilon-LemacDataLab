@@ -11,8 +11,8 @@ import com.example.lemacdatalab.data.repository.ConsentimientoRepository
 import com.example.lemacdatalab.data.repository.RegistroRepository
 import com.example.lemacdatalab.data.repository.RoomRegistroRepository
 import com.example.lemacdatalab.data.repository.UsuarioRepository
-import com.example.lemacdatalab.model.ConfigRecordatorio
-import com.example.lemacdatalab.model.registrosACsv
+import com.example.lemacdatalab.domain.ConfigRecordatorio
+import com.example.lemacdatalab.domain.registrosACsv
 import com.example.lemacdatalab.native.RecordatorioDiario
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted

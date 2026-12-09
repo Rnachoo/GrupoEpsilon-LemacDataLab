@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 const val ESCALA_MIN = 0
 const val ESCALA_MAX = 4

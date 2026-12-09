@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 data class RegistroHistorial(
     val idRegistro: Int,

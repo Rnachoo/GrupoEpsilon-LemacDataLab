@@ -9,7 +9,7 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.navArgument
 import com.example.lemacdatalab.data.SesionUsuario
-import com.example.lemacdatalab.model.RolUsuario
+import com.example.lemacdatalab.domain.RolUsuario
 import com.example.lemacdatalab.screens.AdiccionScreen
 import com.example.lemacdatalab.screens.AdminScreen
 import com.example.lemacdatalab.screens.DbtScreen

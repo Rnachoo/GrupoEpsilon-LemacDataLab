@@ -8,7 +8,7 @@ import com.example.lemacdatalab.data.SesionUsuario
 import com.example.lemacdatalab.data.repository.RegistroRepository
 import com.example.lemacdatalab.data.repository.RoomRegistroRepository
 import com.example.lemacdatalab.data.repository.UsuarioRepository
-import com.example.lemacdatalab.model.calcularRacha
+import com.example.lemacdatalab.domain.calcularRacha
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow

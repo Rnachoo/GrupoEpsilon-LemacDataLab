@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 fun esOtroValido(seleccionoOtro: Boolean, texto: String): Boolean =
     !seleccionoOtro || texto.isNotBlank()

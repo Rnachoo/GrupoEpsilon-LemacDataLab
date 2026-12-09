@@ -1,7 +1,7 @@
 package com.example.lemacdatalab.viewmodel
 
-import com.example.lemacdatalab.model.ContextoMood
-import com.example.lemacdatalab.model.esHorasSuenoValido
+import com.example.lemacdatalab.domain.ContextoMood
+import com.example.lemacdatalab.domain.esHorasSuenoValido
 
 data class MoodUiState(
     val depresion: Int = 0,

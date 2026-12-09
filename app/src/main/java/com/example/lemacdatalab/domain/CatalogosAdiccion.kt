@@ -1,4 +1,4 @@
-package com.example.lemacdatalab.model
+package com.example.lemacdatalab.domain
 
 enum class DesencadenanteAdiccion(val etiqueta: String) {
     ESTRES("Estrés o sobrecarga"),

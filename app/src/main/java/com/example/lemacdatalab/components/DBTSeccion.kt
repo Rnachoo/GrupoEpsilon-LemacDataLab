@@ -37,8 +37,8 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.input.KeyboardCapitalization
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-import com.example.lemacdatalab.model.HabilidadDbt
-import com.example.lemacdatalab.model.MAX_OTRO
+import com.example.lemacdatalab.domain.HabilidadDbt
+import com.example.lemacdatalab.domain.MAX_OTRO
 import com.example.lemacdatalab.ui.theme.LemacBorderSoft
 import com.example.lemacdatalab.ui.theme.LemacGreenDark
 import com.example.lemacdatalab.ui.theme.LemacNoteBg

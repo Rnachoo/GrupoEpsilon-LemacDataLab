@@ -2,15 +2,15 @@ package com.example.lemacdatalab.data.repository
 
 import com.example.lemacdatalab.data.dao.RegistroDetalleDao
 import com.example.lemacdatalab.data.remote.ApiService
-import com.example.lemacdatalab.model.DatosAdiccion
-import com.example.lemacdatalab.model.DatosAnimo
-import com.example.lemacdatalab.model.DatosNeuro
-import com.example.lemacdatalab.model.EntradaAdiccion
-import com.example.lemacdatalab.model.EntradaAnimo
-import com.example.lemacdatalab.model.EntradaDbt
-import com.example.lemacdatalab.model.EntradaHoy
-import com.example.lemacdatalab.model.EntradaNeuro
-import com.example.lemacdatalab.model.RegistroHistorial
+import com.example.lemacdatalab.domain.DatosAdiccion
+import com.example.lemacdatalab.domain.DatosAnimo
+import com.example.lemacdatalab.domain.DatosNeuro
+import com.example.lemacdatalab.domain.EntradaAdiccion
+import com.example.lemacdatalab.domain.EntradaAnimo
+import com.example.lemacdatalab.domain.EntradaDbt
+import com.example.lemacdatalab.domain.EntradaHoy
+import com.example.lemacdatalab.domain.EntradaNeuro
+import com.example.lemacdatalab.domain.RegistroHistorial
 import com.example.lemacdatalab.model.RegistroMaestro
 import kotlinx.coroutines.flow.Flow
 import java.text.SimpleDateFormat

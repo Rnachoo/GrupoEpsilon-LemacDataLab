@@ -1,6 +1,6 @@
 package com.example.lemacdatalab.viewmodel
 
-import com.example.lemacdatalab.model.HabilidadDbt
+import com.example.lemacdatalab.domain.HabilidadDbt
 
 data class DbtUiState(
     val intensidadEmocional: Int = 2,
